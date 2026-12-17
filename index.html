@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pivnice U Čiháků – Poděbrady</title>
+<meta name="description" content="Pivnice U Čiháků v Poděbradech. Šest píp s pivy z českých minipivovarů, zahrádka pod vinnou révou, hospodský kvíz každé pondělí.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bottle:#2b2b2a;   /* tmavá výplň loga */
+    --vine:#5f7f2e;     /* chmel ze štítu */
+    --hopfield:#f3f2ee; /* podklad */
+    --gold:#f2b01e;     /* zlatý prstenec loga */
+    --graphite:#3b3d3a; /* tužka hostinského */
+    --paper:#f7f6f0;    /* tácek */
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--hopfield);color:var(--bottle);
+    font:1.125rem/1.6 "Libre Baskerville",system-ui,sans-serif}
+  h1,h2,h3{font-family:"Josefin Sans",Impact,sans-serif;font-weight:800;line-height:.95;margin:0;letter-spacing:.005em}
+  a{color:inherit;text-underline-offset:.2em}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  .demo{position:sticky;top:0;z-index:50;background:var(--gold);color:var(--bottle);font-weight:700;font-size:1rem;padding:.55rem 24px;text-align:center;box-shadow:0 2px 8px rgba(29,53,39,.3)}
+  .demo span{font-weight:400;opacity:.9}
+  @media (max-width:600px){.demo span{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 72px;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center}
+  .hero .wrap>*{min-width:0}
+  .hero h1{font-size:clamp(3.4rem,9vw,8rem);font-weight:900;color:var(--bottle)}
+  .hero h1 small{display:block;font-size:.32em;font-weight:600;color:var(--vine);margin-bottom:.15em;letter-spacing:.01em}
+  .hero p{max-width:30em;margin:1.4rem 0 0;font-size:1.25rem}
+  .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:2rem}
+  .btn{display:inline-block;font-weight:700;text-decoration:none;padding:.8rem 1.4rem;border-radius:999px;border:2px solid var(--bottle)}
+  .btn.solid{background:var(--bottle);color:var(--paper)}
+  .btn.solid:hover{background:var(--vine);border-color:var(--vine)}
+  .btn.line:hover{background:var(--paper)}
+
+  .coaster{justify-self:center;width:min(440px,88vw);margin:0}
+  .coaster svg{width:100%;height:auto;display:block;transform:rotate(-7deg);
+    filter:drop-shadow(0 18px 22px rgba(43,43,42,.3));animation:drop .7s cubic-bezier(.2,.8,.3,1.1) .2s both}
+  .coaster figcaption{text-align:center;margin-top:18px;color:var(--graphite);font-style:italic}
+  @keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-30deg) scale(1.08)}}
+  @media (prefers-reduced-motion:reduce){.coaster svg{animation:none}}
+  .hero h1 .serif{font-family:"Libre Baskerville",Georgia,serif;font-weight:700;letter-spacing:-.02em}
+  .sign{margin:0 0 2.5rem}
+  .sign img{display:block;width:100%;height:auto;border-radius:6px}
+  .sign figcaption{margin-top:.6rem;color:var(--graphite);font-size:.95rem;font-style:italic}
+
+  /* ---------- sections ---------- */
+  section{padding:88px 0}
+  section h2{font-size:clamp(3rem,7vw,5rem);margin-bottom:.35em}
+  .intro{max-width:36em;margin:0 0 2.5rem;font-size:1.2rem}
+
+  /* na čepu: řádky jako tabule u výčepu */
+  .board{background:var(--bottle);color:var(--paper)}
+  .board h2{color:var(--gold)}
+  .taps{list-style:none;margin:0;padding:0;border-top:2px solid rgba(247,246,240,.25)}
+  .taps li{display:grid;grid-template-columns:4.5rem 1fr auto;align-items:baseline;gap:16px;
+    padding:18px 0;border-bottom:2px solid rgba(247,246,240,.25)}
+  .taps .no{font-family:"Josefin Sans",sans-serif;font-weight:900;font-size:2.6rem;color:var(--gold);line-height:1}
+  .taps .beer{font-family:"Josefin Sans",sans-serif;font-weight:800;font-size:1.9rem;line-height:1.05}
+  .taps .beer span{display:block;font-family:"Libre Baskerville",sans-serif;font-weight:400;font-size:1rem;opacity:.75;margin-top:4px}
+  .taps .deg{font-size:1.15rem;opacity:.85;white-space:nowrap}
+  .board .fine{margin:1.5rem 0 0;opacity:.7;font-size:1rem;max-width:40em}
+
+  /* jak to u nás chodí */
+  .house .wrap{display:grid;grid-template-columns:1fr 1.25fr;gap:56px;align-items:start}
+  .rules{margin:0}
+  .rules div{padding:20px 0;border-bottom:2px solid var(--bottle)}
+  .rules div:first-child{border-top:2px solid var(--bottle)}
+  .rules dt{font-family:"Josefin Sans",sans-serif;font-weight:800;font-size:1.75rem;line-height:1.1}
+  .rules dd{margin:.25rem 0 0;max-width:34em}
+  .snack{margin-top:2.5rem;background:var(--paper);border-radius:6px;padding:24px 28px}
+  .snack h3{font-size:1.9rem;margin-bottom:.5rem}
+  .snack ul{margin:0;padding:0;list-style:none}
+  .snack li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #b9bdb0}
+  .snack li:last-child{border-bottom:0}
+  .snack li span{color:var(--graphite);font-style:italic}
+
+  /* kvíz */
+  .quiz{background:var(--gold);padding:64px 0}
+  .quiz .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+  .quiz h2{font-size:clamp(2.6rem,6vw,4.2rem);margin:0}
+  .quiz p{margin:.5rem 0 0;max-width:28em}
+  .quiz .when{font-family:"Josefin Sans",sans-serif;font-weight:900;font-size:clamp(3.5rem,9vw,6.5rem);line-height:.9;text-align:right}
+  .quiz .when span{display:block;font-size:.45em;font-weight:700}
+
+  /* recenze */
+  .voices .score{font-size:1.2rem;margin:0 0 2.5rem}
+  .voices .score b{font-family:"Josefin Sans",sans-serif;font-size:3.2rem;font-weight:900;color:var(--bottle);vertical-align:-.12em;margin-right:.15em}
+  .quotes{display:grid;grid-template-columns:1.3fr 1fr;gap:40px 56px}
+  .quotes blockquote{margin:0}
+  .quotes blockquote p{margin:0;font-size:1.4rem;line-height:1.4}
+  .quotes blockquote:first-child{grid-row:span 2}
+  .quotes blockquote:first-child p{font-family:"Josefin Sans",sans-serif;font-weight:800;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.02}
+  .quotes cite{display:block;margin-top:.75rem;font-style:normal;color:var(--graphite);font-size:1rem}
+
+  /* kontakt */
+  .visit{background:var(--paper)}
+  .visit .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:start}
+  .addr{font-family:"Josefin Sans",sans-serif;font-weight:800;font-size:clamp(2.2rem,4.5vw,3.2rem);line-height:1;margin:0 0 1.5rem}
+  .facts{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 24px}
+  .facts dt{font-weight:700}
+  .facts dd{margin:0}
+  .cash{margin:2rem 0 0;padding:16px 20px;border:3px solid var(--gold);border-radius:6px;background:var(--paper);font-weight:700}
+  .map{border-radius:6px;overflow:hidden;border:2px solid var(--bottle)}
+  .map iframe{display:block;width:100%;height:400px;border:0}
+
+  footer{background:var(--bottle);color:var(--hopfield);padding:28px 0;font-size:.95rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:820px){
+    .hero .wrap,.house .wrap,.visit .wrap,.quotes{grid-template-columns:1fr}
+    .hero{padding-top:36px}
+    .coaster{order:-1;width:min(320px,80vw)}
+    .quotes blockquote:first-child{grid-row:auto}
+    .quiz .when{text-align:left}
+    .taps li{grid-template-columns:3rem 1fr}
+    .taps .deg{grid-column:2}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo" role="note">Ukázkový web, jen demo. <span>Není to oficiální stránka hospody.</span></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1><small>Pivotéka a pivní bar v Poděbradech</small><span class="serif">U&nbsp;Čiháků</span></h1>
+      <p>Šest píp s pivy z českých minipivovarů, zahrádka pod vinnou révou a obsluha, která si vás zapamatuje. Malá hospoda, kam se chodí hlavně na pivo.</p>
+      <div class="actions">
+        <a class="btn solid" href="tel:+420605575320">Zavolat 605 575 320</a>
+        <a class="btn line" href="#kudy">Jak se k nám dostat</a>
+      </div>
+    </div>
+
+    <figure class="coaster">
+      <svg viewBox="0 0 400 400" role="img" aria-label="Logo Pivnice U Čiháků, založeno 2016">
+        <defs><clipPath id="inner"><circle cx="200" cy="200" r="166"/></clipPath></defs>
+        <circle cx="200" cy="200" r="198" fill="var(--bottle)"/>
+        <circle cx="200" cy="200" r="174" fill="none" stroke="var(--gold)" stroke-width="10"/>
+        <g clip-path="url(#inner)">
+          <rect x="0" y="0" width="400" height="400" fill="#fff"/>
+          <rect x="0" y="152" width="400" height="104" fill="var(--bottle)"/>
+          <rect x="0" y="144" width="400" height="8" fill="var(--gold)"/>
+          <rect x="0" y="256" width="400" height="8" fill="var(--gold)"/>
+        </g>
+        <g fill="var(--bottle)" transform="translate(0 -14) scale(1)">
+          <circle cx="200" cy="50" r="7"/><circle cx="192" cy="61" r="7"/><circle cx="208" cy="61" r="7"/>
+          <circle cx="200" cy="72" r="7"/><circle cx="194" cy="83" r="6"/><circle cx="206" cy="83" r="6"/><circle cx="200" cy="93" r="5"/>
+        </g>
+        <g fill="none" stroke="var(--bottle)" stroke-width="5" stroke-linecap="round">
+          <path transform="translate(0 -14)" d="M150 74 l8 -6 l-8 -6 M164 74 l8 -6 l-8 -6 M178 74 l8 -6 l-8 -6"/>
+          <path transform="translate(0 -14)" d="M250 74 l-8 -6 l8 -6 M236 74 l-8 -6 l8 -6 M222 74 l-8 -6 l8 -6"/>
+        </g>
+        <text x="200" y="140" text-anchor="middle" font-family="Josefin Sans, sans-serif" font-weight="300" font-size="70" textLength="236" lengthAdjust="spacingAndGlyphs" fill="var(--bottle)">Pivnice</text>
+        <text x="200" y="196" text-anchor="middle" font-family="Libre Baskerville, serif" font-size="40" fill="#fff">U</text>
+        <text x="200" y="244" text-anchor="middle" font-family="Libre Baskerville, serif" font-size="50" fill="#fff">Čiháků</text>
+        <text x="200" y="304" text-anchor="middle" font-family="Libre Baskerville, serif" font-size="28" fill="var(--bottle)">Est. 2016</text>
+        <g fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round">
+          <path d="M138 338 l8 6 l-8 6 M152 338 l8 6 l-8 6 M166 338 l8 6 l-8 6"/>
+          <path d="M262 338 l-8 6 l8 6 M248 338 l-8 6 l8 6 M234 338 l-8 6 l8 6"/>
+        </g>
+        <g transform="translate(200 346)">
+          <rect x="-5" y="-26" width="10" height="44" rx="3" fill="var(--bottle)" transform="rotate(-35)"/>
+          <rect x="-5" y="-26" width="10" height="44" rx="3" fill="var(--gold)" transform="rotate(35)"/>
+        </g>
+      </svg>
+      <figcaption>Čepujeme od roku 2016. Platí se hotově.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section class="board" id="cep">
+  <div class="wrap">
+    <h2>Na čepu</h2>
+    <p class="intro">Piva se střídají, jak se dopíjejí sudy. Většinou české minipivovary, občas host ze zahraničí. K tomu lednice lahvových piv.</p>
+    <ol class="taps">
+      <li><span class="no">1</span><span class="beer">Světlý ležák<span>český minipivovar</span></span><span class="deg">12°</span></li>
+      <li><span class="no">2</span><span class="beer">Polotmavé<span>český minipivovar</span></span><span class="deg">11°</span></li>
+      <li><span class="no">3</span><span class="beer">Výčepní světlé<span>český minipivovar</span></span><span class="deg">10°</span></li>
+      <li><span class="no">4</span><span class="beer">India Pale Ale<span>řemeslný pivovar</span></span><span class="deg">14°</span></li>
+      <li><span class="no">5</span><span class="beer">Pšeničné<span>host na pípě</span></span><span class="deg">12°</span></li>
+      <li><span class="no">6</span><span class="beer">Speciál měsíce<span>mění se</span></span><span class="deg">?</span></li>
+    </ol>
+    <p class="fine">Ukázka. Skutečnou nabídku sem může hospoda psát sama, nebo ji sdílet na Facebooku.</p>
+  </div>
+</section>
+
+<section class="house" id="hospoda">
+  <div class="wrap">
+    <div>
+      <figure class="sign">
+        <img src="img/stit.png" width="501" height="188" alt="Štít nad vchodem: Pivotéka, Pivní bar">
+        <figcaption>Štít nad vchodem v Jiráskově ulici.</figcaption>
+      </figure>
+      <h2>Jak to u&nbsp;nás chodí</h2>
+      <p class="intro">Žádná velká restaurace s dlouhým lístkem. Pivnice pro pár stolů, kde se dá v klidu sedět a povídat.</p>
+      <div class="snack">
+        <h3>K pivu</h3>
+        <ul>
+          <li>Nakládaný hermelín <span>vždycky</span></li>
+          <li>Utopenci <span>vždycky</span></li>
+          <li>Guláš <span>když se vaří</span></li>
+          <li>Jídlo pro akce <span>po domluvě</span></li>
+        </ul>
+      </div>
+    </div>
+    <dl class="rules">
+      <div><dt>Zahrádka pod révou</dt><dd>V teplých dnech sedíte venku pod pergolou porostlou vinnou révou.</dd></div>
+      <div><dt>Nekouří se</dt><dd>Uvnitř je nekuřácké prostředí.</dd></div>
+      <div><dt>Psi smí dovnitř</dt><dd>Vezměte psa s sebou, ven i dovnitř.</dd></div>
+      <div><dt>Platí se hotově</dt><dd>Kartu nevezmeme. Bankovky s sebou.</dd></div>
+      <div><dt>Soukromé akce</dt><dd>Narozeniny, firemní posezení nebo uzavřená společnost. Zavolejte a domluvíme se.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<div class="quiz" id="kviz">
+  <div class="wrap">
+    <div>
+      <h2>Hospodský kvíz</h2>
+      <p>Týmová vědomostní hra. Jen tužka, papír a to, co víte. Vezměte partu a přijďte včas, stoly se plní.</p>
+    </div>
+    <div class="when">Pondělí<span>od 18:00</span></div>
+  </div>
+</div>
+
+<section class="voices" id="recenze">
+  <div class="wrap">
+    <h2>Co říkají hosté</h2>
+    <p class="score"><b>4,8</b> z 5 podle 258 hodnocení na Googlu, 94 % doporučení na Firmy.cz</p>
+    <div class="quotes">
+      <blockquote>
+        <p>„Moc příjemné místo s velmi příjemnou obsluhou a dobrým pivem.“</p>
+        <cite>host na Pivníci.cz</cite>
+      </blockquote>
+      <blockquote>
+        <p>„Jídlo i pivo dobré, obsluha milá, ceny příznivé. Doporučujeme.“</p>
+        <cite>host na Mapy.com</cite>
+      </blockquote>
+      <blockquote>
+        <p>„Na mapě regionálního města opravdu nevídaný úkaz.“</p>
+        <cite>host na Pivníci.cz</cite>
+      </blockquote>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="kudy">
+  <div class="wrap">
+    <div>
+      <h2>Přijďte</h2>
+      <p class="addr">Jiráskova 163/3<br>Poděbrady</p>
+      <dl class="facts">
+        <dt>Telefon</dt><dd><a href="tel:+420605575320">605 575 320</a></dd>
+        <dt>Otevřeno</dt><dd>Zavíráme ve 22:00 (přesné hodiny doplníme)</dd>
+        <dt>Útrata</dt><dd>Zhruba 200 až 300 Kč na osobu</dd>
+      </dl>
+      <p class="cash">Platí se jen v hotovosti.</p>
+      <div class="actions">
+        <a class="btn solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=Jir%C3%A1skova+163%2F3%2C+Pod%C4%9Bbrady" target="_blank" rel="noopener">Navigovat k hospodě</a>
+      </div>
+    </div>
+    <div class="map">
+      <iframe title="Mapa: Jiráskova 163/3, Poděbrady" loading="lazy"
+        src="https://maps.google.com/maps?q=Jir%C3%A1skova%20163%2F3%2C%20Pod%C4%9Bbrady&amp;z=16&amp;output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Pivnice U Čiháků, Jiráskova 163/3, 290 01 Poděbrady</span>
+    <span>Ukázkový návrh webu</span>
+  </div>
+</footer>
+
+</body>
+</html>
